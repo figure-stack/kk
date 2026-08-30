@@ -1,0 +1,6 @@
+{
+  "name": "f1 222",
+  "description": "ระบบ E-Portfolio ผสม Slide Presentation สำหรับจัดเก็บและนำเสนอผลงานนักเรียน (Infinity Slide Pro)",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

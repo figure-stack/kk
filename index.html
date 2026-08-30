@@ -1,0 +1,758 @@
+<!doctype html>
+<html lang="th" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>f1 222 | Infinity Slide Pro</title>
+    <meta name="description" content="ระบบ E-Portfolio ผสม Slide Presentation สำหรับจัดเก็บและนำเสนอผลงานนักเรียน (Infinity Slide Pro)" />
+    <meta property="og:title" content="f1 222 | Infinity Slide Pro" />
+    <meta property="og:description" content="ระบบ E-Portfolio ผสม Slide Presentation สำหรับจัดเก็บและนำเสนอผลงานนักเรียน" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Google Fonts: Prompt & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+    <!-- Tailwind CSS (CDN) + Tailwind Configuration -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Prompt', 'Plus Jakarta Sans', 'sans-serif'],
+              mono: ['Plus Jakarta Sans', 'monospace'],
+            },
+            colors: {
+              brand: {
+                500: '#8b5cf6',
+                600: '#7c3aed',
+              }
+            },
+            animation: {
+              float: 'float 6s ease-in-out infinite',
+              'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            },
+            keyframes: {
+              float: {
+                '0%, 100%': { transform: 'translateY(0)' },
+                '50%': { transform: 'translateY(-15px)' },
+              }
+            }
+          }
+        }
+      }
+    </script>
+
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Custom CSS -->
+    <style>
+      /* Custom Scrollbar */
+      ::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: rgba(0, 0, 0, 0.2);
+      }
+      ::-webkit-scrollbar-thumb {
+        background: rgba(167, 139, 250, 0.5);
+        border-radius: 10px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: rgba(167, 139, 250, 0.8);
+      }
+
+      /* Aurora Borealis Background */
+      .aurora-bg {
+        background-color: #060713;
+        background-image: 
+          radial-gradient(circle at 0% 0%, rgba(124, 58, 237, 0.4) 0%, transparent 50%),
+          radial-gradient(circle at 100% 0%, rgba(37, 99, 235, 0.3) 0%, transparent 50%),
+          radial-gradient(circle at 100% 100%, rgba(236, 72, 153, 0.2) 0%, transparent 50%);
+        background-attachment: fixed;
+      }
+
+      /* Glassmorphism Cards & Buttons */
+      .glass-card {
+        background: rgba(255, 255, 255, 0.03);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+      }
+
+      .glass-btn {
+        background: rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        transition: all 0.2s ease;
+      }
+      .glass-btn:hover {
+        background: rgba(255, 255, 255, 0.16);
+        border-color: rgba(255, 255, 255, 0.3);
+      }
+
+      /* Text Gradient */
+      .text-gradient {
+        background: linear-gradient(135deg, #a5f3fc 0%, #d8b4fe 50%, #f9a8d4 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      /* Slide Section Snap */
+      .slide-section {
+        min-height: 100vh;
+        scroll-snap-align: center;
+      }
+    </style>
+  </head>
+  <body class="aurora-bg text-slate-100 font-sans min-h-screen overflow-x-hidden antialiased selection:bg-purple-500 selection:text-white">
+
+    <!-- Ambient Orbs (ลูกบอลแสงเรืองลอยเบื้องหลัง) -->
+    <div class="fixed top-[-10%] left-[-10%] w-[400px] h-[400px] rounded-full bg-purple-600/20 blur-[100px] animate-float pointer-events-none z-0"></div>
+    <div class="fixed bottom-[-10%] right-[-10%] w-[400px] h-[400px] rounded-full bg-blue-600/20 blur-[100px] animate-pulse-slow pointer-events-none z-0"></div>
+
+    <!-- ========================================================================= -->
+    <!-- ส่วนที่ 1: Loading Screen (หน้าจอโหลด) -->
+    <!-- ========================================================================= -->
+    <div id="loading-screen" class="fixed inset-0 z-50 bg-[#060713]/90 backdrop-blur-xl flex flex-col items-center justify-center transition-opacity duration-500">
+      <div class="w-16 h-16 rounded-full border-4 border-purple-500 border-t-transparent animate-spin mb-4 shadow-lg shadow-purple-500/20"></div>
+      <p class="text-purple-300 font-bold text-lg tracking-wide animate-pulse">กำลังโหลดระบบ...</p>
+      <p class="text-xs text-gray-500 font-mono mt-1">INFINITY SLIDE PRO</p>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- ส่วนที่ 2: Navbar (แถบนำทางด้านบน) -->
+    <!-- ========================================================================= -->
+    <nav class="fixed top-0 left-0 w-full z-40 glass-card px-4 md:px-8 py-3.5 flex items-center justify-between border-b border-white/10">
+      <!-- ฝั่งซ้าย: โลโก้ & ชื่อระบบ -->
+      <button id="btn-logo" class="flex items-center gap-3 group text-left transition-transform hover:scale-[1.02] focus:outline-none">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-purple-600 flex items-center justify-center shadow-lg shadow-purple-500/30 group-hover:shadow-purple-500/50 transition-all">
+          <i data-lucide="layers" class="w-5 h-5 text-white"></i>
+        </div>
+        <div>
+          <span class="text-base md:text-lg font-extrabold tracking-tight text-gradient block leading-tight">INFINITY SLIDE PRO</span>
+          <span class="text-[10px] text-gray-400 font-mono tracking-widest block uppercase">Portfolio & Presentation</span>
+        </div>
+      </button>
+
+      <!-- ฝั่งขวา: เมนูจัดการและสลับโหมด -->
+      <div class="flex items-center gap-2 md:gap-3">
+        <!-- ปุ่มดูแบบสไลด์ทั้งหมด -->
+        <button id="btn-play-all" class="glass-btn px-4 py-2 rounded-full text-xs md:text-sm font-semibold text-cyan-300 hover:text-white hidden sm:flex items-center gap-2 shadow-lg shadow-cyan-500/10 border-cyan-500/30 transition-all">
+          <i data-lucide="play" class="w-3.5 h-3.5 fill-cyan-300"></i>
+          <span>ดูแบบสไลด์ทั้งหมด</span>
+        </button>
+
+        <!-- ปุ่มคู่มือ Code.gs -->
+        <button id="btn-open-gas-guide" class="glass-btn px-3 py-2 rounded-xl text-xs md:text-sm text-purple-300 hover:text-white flex items-center gap-1.5" title="ดูโค้ด Google Apps Script">
+          <i data-lucide="code" class="w-4 h-4"></i>
+          <span class="hidden md:inline">Apps Script</span>
+        </button>
+
+        <!-- ปุ่มตั้งค่าฐานข้อมูล -->
+        <button id="btn-open-db-modal" class="glass-btn px-3 py-2 rounded-xl text-xs md:text-sm text-gray-300 hover:text-white flex items-center gap-1.5" title="ตั้งค่าการเชื่อมต่อฐานข้อมูล">
+          <i data-lucide="settings" class="w-4 h-4 text-cyan-400"></i>
+          <span class="hidden md:inline">ตั้งค่าฐานข้อมูล</span>
+        </button>
+
+        <!-- ปุ่มแอดมิน -->
+        <button id="btn-open-login" class="glass-btn px-3.5 py-2 rounded-xl text-xs md:text-sm text-gray-200 hover:text-white flex items-center gap-1.5 border-purple-500/30 bg-purple-500/10 hover:bg-purple-500/20" title="เข้าสู่ระบบผู้ดูแล">
+          <i data-lucide="shield" class="w-4 h-4 text-purple-400"></i>
+          <span>แอดมิน</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- ========================================================================= -->
+    <!-- ส่วนที่ 3: Home View (หน้าหลัก — Portfolio Grid) -->
+    <!-- ========================================================================= -->
+    <main id="home-view" class="relative z-10 pt-28 pb-16 px-4 md:px-8 max-w-7xl mx-auto">
+      
+      <!-- Hero Section (แบนเนอร์แนะนำ) -->
+      <section class="glass-card rounded-3xl p-6 md:p-12 mb-12 flex flex-col md:flex-row items-center gap-8 md:gap-12 border-purple-500/20 relative overflow-hidden">
+        <!-- แสงเรืองภายใน -->
+        <div class="absolute -right-20 -bottom-20 w-80 h-80 bg-purple-600/20 rounded-full blur-3xl pointer-events-none"></div>
+
+        <!-- ฝั่งซ้ายของ Hero -->
+        <div class="flex-1 space-y-5 text-center md:text-left z-10">
+          <div class="flex flex-wrap items-center justify-center md:justify-start gap-2">
+            <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-medium bg-blue-500/20 text-blue-300 border border-blue-500/30">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+              นวัตกรรมและคลังผลงาน
+            </span>
+            <div id="mode-indicator"></div>
+          </div>
+
+          <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white leading-tight tracking-tight">
+            ระบบคลังผลงานนักเรียนรูปแบบ <br class="hidden sm:inline" />
+            <span class="text-gradient">สไลด์พรีเซนเทชัน</span>
+          </h1>
+
+          <p class="text-sm md:text-base text-gray-300 max-w-2xl leading-relaxed">
+            แพลตฟอร์มที่รวมข้อดีของ E-Portfolio เข้ากับ Slide Presentation จัดเก็บข้อมูลบน Google Sheets และเปิดดูผลงานได้ทันทีแบบเต็มจอ พร้อมฟีเจอร์พรีเซนต์ระดับมืออาชีพ
+          </p>
+
+          <div class="pt-2 flex flex-wrap items-center justify-center md:justify-start gap-3">
+            <button id="btn-hero-play" class="bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 text-white font-semibold px-6 py-3.5 rounded-xl shadow-lg shadow-purple-600/30 inline-flex items-center gap-2.5 transition-all hover:scale-105 active:scale-95">
+              <i data-lucide="monitor-play" class="w-5 h-5"></i>
+              <span>เริ่มการนำเสนอ (Slide Mode)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- ฝั่งขวาของ Hero: ภาพตัวอย่างการนำเสนอ -->
+        <div class="w-full md:w-[45%] flex-shrink-0 z-10">
+          <div class="relative group">
+            <div class="absolute -inset-1 bg-gradient-to-r from-cyan-500 to-purple-600 rounded-2xl blur opacity-30 group-hover:opacity-60 transition duration-500"></div>
+            <div class="relative glass-card aspect-video bg-black/60 rounded-2xl overflow-hidden shadow-2xl border border-white/20">
+              <img id="hero-img" src="https://images.unsplash.com/photo-1586771107445-d3ca888129ff?auto=format&fit=crop&w=1200&q=80" alt="Tech Showcase" class="w-full h-full object-cover opacity-85 transition-transform duration-700 group-hover:scale-105" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-4">
+                <div class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
+                  <span class="text-xs font-mono text-cyan-200">READY TO PRESENT</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Portfolio Grid Section (คลังผลงานทั้งหมด) -->
+      <section class="space-y-6">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-lg bg-blue-500/20 text-blue-400 flex items-center justify-center border border-blue-500/30">
+              <i data-lucide="grid" class="w-4 h-4"></i>
+            </div>
+            <h2 class="text-xl md:text-2xl font-bold text-white tracking-tight">คลังผลงานทั้งหมด</h2>
+          </div>
+          <span id="home-count" class="px-3 py-1 rounded-full text-xs font-mono bg-white/5 border border-white/10 text-purple-300">0 รายการ</span>
+        </div>
+
+        <!-- Portfolio Cards Container -->
+        <div id="portfolio-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- การ์ดจะถูกสร้างโดย JavaScript -->
+        </div>
+      </section>
+    </main>
+
+    <!-- ========================================================================= -->
+    <!-- ส่วนที่ 4: Viewer Mode (โหมดนำเสนอสไลด์เต็มจอ) -->
+    <!-- ========================================================================= -->
+    <div id="viewer-view" class="fixed inset-0 z-50 bg-[#060713] hidden flex-col overflow-y-auto snap-y snap-mandatory scroll-smooth">
+      
+      <!-- Floating Toolbar (แถบเครื่องมือลอย) -->
+      <div class="fixed top-6 left-1/2 transform -translate-x-1/2 z-50 glass-card rounded-full px-5 py-2.5 flex items-center gap-4 shadow-2xl border border-white/20">
+        <button id="btn-close-viewer" class="flex items-center gap-2 text-xs md:text-sm font-medium text-gray-300 hover:text-white transition-colors">
+          <i data-lucide="arrow-left" class="w-4 h-4 text-cyan-300"></i>
+          <span>กลับหน้าหลัก</span>
+        </button>
+
+        <div class="w-[1px] h-4 bg-white/20"></div>
+
+        <div id="viewer-counter" class="text-xs md:text-sm font-mono text-purple-300 bg-purple-950/60 border border-purple-500/30 px-3 py-0.5 rounded-full font-semibold">
+          1 / 1
+        </div>
+      </div>
+
+      <!-- Dots Navigation (จุดนำทางแนวตั้ง) -->
+      <div id="slide-nav" class="fixed right-4 md:right-6 top-1/2 transform -translate-y-1/2 z-50 flex flex-col gap-3">
+        <!-- จุดนำทางจะถูกสร้างโดย JavaScript -->
+      </div>
+
+      <!-- Slides Container (สไลด์แต่ละหน้า) -->
+      <div id="slides-wrapper" class="flex flex-col w-full min-h-screen">
+        <!-- สไลด์จะถูกสร้างโดย JavaScript -->
+      </div>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- ส่วนที่ 5: Admin Dashboard (หน้าจัดการแอดมิน) -->
+    <!-- ========================================================================= -->
+    <div id="admin-view" class="fixed inset-0 z-40 bg-[#060713] hidden flex-col overflow-y-auto pb-20 pt-4 px-4 md:px-8">
+      
+      <!-- Admin Navbar -->
+      <header class="sticky top-0 z-30 glass-card rounded-2xl px-6 py-4 flex items-center justify-between mb-8 max-w-7xl w-full mx-auto border-white/10">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-purple-600/30 border border-purple-500/40 text-purple-300 flex items-center justify-center">
+            <i data-lucide="database" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h2 class="text-lg md:text-xl font-bold text-white leading-tight">ระบบจัดการ (Admin)</h2>
+            <p class="text-[11px] text-gray-400 font-mono">INFINITY SLIDE PRO</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 md:gap-3">
+          <button id="btn-add-slide" class="bg-cyan-600 hover:bg-cyan-500 text-white px-4 py-2 rounded-xl text-xs md:text-sm font-semibold flex items-center gap-2 shadow-lg shadow-cyan-600/20 transition-all">
+            <i data-lucide="plus" class="w-4 h-4"></i>
+            <span>เพิ่มผลงาน</span>
+          </button>
+          <button id="btn-view-site" class="glass-btn px-3.5 py-2 rounded-xl text-xs md:text-sm text-gray-300 hover:text-white flex items-center gap-2">
+            <i data-lucide="eye" class="w-4 h-4"></i>
+            <span class="hidden sm:inline">ดูเว็บจริง</span>
+          </button>
+          <button id="btn-logout" class="bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/30 px-3.5 py-2 rounded-xl text-xs md:text-sm font-semibold flex items-center gap-2 transition-all">
+            <i data-lucide="log-out" class="w-4 h-4"></i>
+            <span>ออก</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Admin Main Content -->
+      <main class="max-w-7xl w-full mx-auto space-y-6">
+        
+        <!-- สถิติ Dashboard -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+          <div class="glass-card rounded-2xl p-5 border-white/10">
+            <div class="flex items-center justify-between text-gray-400 text-xs font-semibold uppercase tracking-wider mb-2">
+              <span>ผลงานทั้งหมด</span>
+              <i data-lucide="layers" class="w-4 h-4 text-purple-400"></i>
+            </div>
+            <div id="stat-total" class="text-3xl font-extrabold text-white">0</div>
+            <p class="text-xs text-purple-300 mt-1">รายการสไลด์ในระบบ</p>
+          </div>
+
+          <div class="glass-card rounded-2xl p-5 border-white/10">
+            <div class="flex items-center justify-between text-gray-400 text-xs font-semibold uppercase tracking-wider mb-2">
+              <span>โหมดฐานข้อมูล</span>
+              <i data-lucide="server" class="w-4 h-4 text-cyan-400"></i>
+            </div>
+            <div id="stat-mode" class="text-xl font-bold text-cyan-300 truncate">Mock Data</div>
+            <p class="text-xs text-gray-400 mt-1">เชื่อมต่อผ่าน Google Apps Script</p>
+          </div>
+
+          <div class="glass-card rounded-2xl p-5 border-white/10 sm:col-span-2 md:col-span-1">
+            <div class="flex items-center justify-between text-gray-400 text-xs font-semibold uppercase tracking-wider mb-2">
+              <span>สถานะแอดมิน</span>
+              <i data-lucide="shield-check" class="w-4 h-4 text-emerald-400"></i>
+            </div>
+            <div class="text-xl font-bold text-emerald-300">Authorized</div>
+            <p class="text-xs text-gray-400 mt-1">เซสชันกำลังทำงาน</p>
+          </div>
+        </div>
+
+        <!-- ตารางข้อมูลผลงาน -->
+        <div class="glass-card rounded-2xl overflow-hidden border-white/10 shadow-2xl">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm text-gray-200">
+              <thead class="bg-white/5 text-gray-400 text-xs uppercase tracking-wider border-b border-white/10">
+                <tr>
+                  <th scope="col" class="py-4 px-6">รูป/วิดีโอ</th>
+                  <th scope="col" class="py-4 px-6">ชื่อผลงาน & นักเรียน</th>
+                  <th scope="col" class="py-4 px-6 text-right">จัดการ</th>
+                </tr>
+              </thead>
+              <tbody id="admin-tbody">
+                <!-- แถวจะถูก inject โดย JavaScript -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- ส่วนที่ 6: DB Settings Modal (ตัวแปะเชื่อมต่อฐานข้อมูล) -->
+    <!-- ========================================================================= -->
+    <div id="db-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4">
+      <div class="glass-card max-w-lg w-full p-6 md:p-8 rounded-3xl border-cyan-500/30 relative shadow-2xl">
+        <!-- ปุ่มปิด -->
+        <button id="close-db-modal" class="absolute top-6 right-6 text-gray-400 hover:text-white transition-colors" aria-label="Close Database Modal">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+
+        <div class="flex items-center gap-3 mb-2">
+          <div class="w-10 h-10 rounded-xl bg-cyan-500/20 text-cyan-300 flex items-center justify-center border border-cyan-500/30">
+            <i data-lucide="database" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="text-lg md:text-xl font-bold text-gradient">ตัวแปะเชื่อมต่อฐานข้อมูล</h3>
+            <p class="text-xs text-gray-400">ตั้งค่าการเชื่อมต่อระบบ Google Sheets & Apps Script</p>
+          </div>
+        </div>
+
+        <form id="db-form" class="mt-6 space-y-4">
+          <div>
+            <label class="block text-xs font-semibold text-gray-300 mb-1.5">
+              1. Google Apps Script Web App URL <span class="text-rose-400">*</span>
+            </label>
+            <input type="url" id="setting-gas-url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-2.5 text-xs md:text-sm text-white placeholder-gray-500 focus:border-purple-500 focus:outline-none transition-colors" />
+            <span class="text-[11px] text-gray-500 mt-1 block">นำ URL ที่ได้จากการ Deploy Web App (สิทธิ์ Anyone) มาวาง</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-gray-300 mb-1.5">
+                2. Telegram Bot Token <span class="text-gray-500">(Optional)</span>
+              </label>
+              <input type="text" id="setting-tg-token" placeholder="Bot Token" class="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-2.5 text-xs text-white placeholder-gray-500 focus:border-purple-500 focus:outline-none transition-colors" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-gray-300 mb-1.5">
+                3. Telegram Chat ID <span class="text-gray-500">(Optional)</span>
+              </label>
+              <input type="text" id="setting-tg-chat" placeholder="Chat ID" class="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-2.5 text-xs text-white placeholder-gray-500 focus:border-purple-500 focus:outline-none transition-colors" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-gray-300 mb-1.5">
+              4. Google Drive Folder ID <span class="text-gray-500">(Optional)</span>
+            </label>
+            <input type="text" id="setting-drive-id" placeholder="Google Drive Folder ID" class="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-2.5 text-xs text-white placeholder-gray-500 focus:border-purple-500 focus:outline-none transition-colors" />
+          </div>
+
+          <div class="pt-4 border-t border-white/10 flex items-center justify-between">
+            <button type="button" id="btn-clear-db" class="text-xs text-rose-400 hover:text-rose-300 underline cursor-pointer">
+              ใช้ข้อมูลจำลอง (Mock Data)
+            </button>
+
+            <button type="submit" class="bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white text-xs md:text-sm font-semibold px-5 py-2.5 rounded-xl shadow-lg transition-all">
+              บันทึกการตั้งค่า
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- ส่วนที่ 7: Login Modal (หน้าล็อกอิน) -->
+    <!-- ========================================================================= -->
+    <div id="login-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4">
+      <div class="glass-card max-w-sm w-full p-8 rounded-3xl border-purple-500/30 text-center relative shadow-2xl">
+        <!-- ปุ่มปิด -->
+        <button id="close-login-modal" class="absolute top-5 right-5 text-gray-400 hover:text-white transition-colors" aria-label="Close Login Modal">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+
+        <div class="w-16 h-16 rounded-2xl mx-auto mb-4 bg-gradient-to-tr from-purple-600 to-blue-600 flex items-center justify-center text-white shadow-lg shadow-purple-500/30">
+          <i data-lucide="shield-check" class="w-8 h-8"></i>
+        </div>
+
+        <h3 class="text-xl font-bold text-white">ระบบผู้ดูแล (Admin)</h3>
+        <p class="text-xs text-gray-400 mt-1 mb-6">User อะไรก็ได้ / Password: <span class="text-purple-300 font-mono font-bold">1234</span></p>
+
+        <form id="login-form" class="space-y-3.5 text-left">
+          <div>
+            <label class="block text-xs text-gray-300 mb-1">Username</label>
+            <input type="text" id="login-user" required placeholder="Username" class="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white placeholder-gray-500 focus:border-purple-500 focus:outline-none transition-colors" />
+          </div>
+
+          <div>
+            <label class="block text-xs text-gray-300 mb-1">Password</label>
+            <input type="password" id="login-pass" required placeholder="Password" class="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white placeholder-gray-500 focus:border-purple-500 focus:outline-none transition-colors" />
+          </div>
+
+          <button type="submit" class="w-full bg-purple-600 hover:bg-purple-500 text-white font-semibold py-3 rounded-xl flex items-center justify-center gap-2 shadow-lg shadow-purple-600/30 transition-all mt-4">
+            <i data-lucide="log-in" class="w-4 h-4"></i>
+            <span>เข้าสู่ระบบ</span>
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- ส่วนที่ 8: Slide Form Modal (ฟอร์มเพิ่ม/แก้ไขผลงาน) -->
+    <!-- ========================================================================= -->
+    <div id="slide-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4">
+      <div class="glass-card max-w-2xl w-full p-6 md:p-8 rounded-3xl border-blue-500/30 max-h-[90vh] overflow-y-auto relative shadow-2xl">
+        <!-- ปุ่มปิด -->
+        <button id="close-slide-modal" class="absolute top-6 right-6 text-gray-400 hover:text-white transition-colors" aria-label="Close Slide Modal">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+
+        <div class="flex items-center gap-3 mb-6">
+          <div class="w-10 h-10 rounded-xl bg-blue-500/20 text-cyan-300 flex items-center justify-center border border-blue-500/30">
+            <i data-lucide="edit-3" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 id="slide-modal-title" class="text-xl font-bold text-white">จัดการผลงาน/สไลด์</h3>
+            <p class="text-xs text-gray-400">กรอกข้อมูลผลงานและสื่อที่ต้องการนำเสนอ</p>
+          </div>
+        </div>
+
+        <form id="slide-form" class="space-y-4">
+          <input type="hidden" id="form-id" />
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-gray-300 mb-1">
+                ชื่อโครงงาน/หัวข้อสไลด์ <span class="text-rose-400">*</span>
+              </label>
+              <input type="text" id="form-title" required placeholder="เช่น ระบบ Smart Farm AI" class="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white placeholder-gray-500 focus:border-purple-500 focus:outline-none transition-colors" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-gray-300 mb-1">
+                ชื่อนักเรียน/ผู้จัดทำ
+              </label>
+              <input type="text" id="form-student" placeholder="เช่น ด.ช. รักเรียน สดใส" class="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white placeholder-gray-500 focus:border-purple-500 focus:outline-none transition-colors" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-gray-300 mb-1">
+              รายละเอียด / บทคัดย่อ
+            </label>
+            <textarea id="form-content" rows="3" placeholder="อธิบายรายละเอียดผลงาน ความเป็นมา และผลลัพธ์..." class="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white placeholder-gray-500 focus:border-purple-500 focus:outline-none transition-colors"></textarea>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-gray-300 mb-1">
+                ลิงก์รูปภาพ/วิดีโอ (URL)
+              </label>
+              <input type="url" id="form-media" placeholder="https://images.unsplash.com/..." class="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white placeholder-gray-500 focus:border-purple-500 focus:outline-none transition-colors" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-gray-300 mb-1">
+                ลิงก์ดูผลงานเต็ม (ปุ่มเพิ่มเติม)
+              </label>
+              <input type="url" id="form-link" placeholder="https://..." class="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white placeholder-gray-500 focus:border-purple-500 focus:outline-none transition-colors" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-gray-300 mb-1">
+              ทักษะที่ใช้ (Skills)
+            </label>
+            <input type="text" id="form-skills" placeholder="AI, Python, IoT, Robotics" class="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white placeholder-gray-500 focus:border-purple-500 focus:outline-none transition-colors" />
+            <span class="text-[11px] text-gray-500 mt-1 block">คั่นทักษะด้วยเครื่องหมายจุลภาค (,)</span>
+          </div>
+
+          <div class="pt-4 border-t border-white/10 flex items-center justify-end gap-3">
+            <button type="button" id="btn-cancel-slide" class="glass-btn px-5 py-2.5 rounded-xl text-sm text-gray-300 hover:text-white">
+              ยกเลิก
+            </button>
+            <button type="submit" id="btn-save-slide" class="bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold px-6 py-2.5 rounded-xl shadow-lg shadow-blue-600/30 flex items-center gap-2 transition-all">
+              <i data-lucide="save" class="w-4 h-4"></i>
+              <span>บันทึกข้อมูล</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- ส่วนเสริม: GAS Guide & Code Viewer Modal (คู่มือและโค้ด Apps Script) -->
+    <!-- ========================================================================= -->
+    <div id="gas-guide-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4">
+      <div class="glass-card max-w-3xl w-full p-6 md:p-8 rounded-3xl border-purple-500/30 max-h-[90vh] overflow-y-auto relative shadow-2xl">
+        <button id="close-gas-modal" class="absolute top-6 right-6 text-gray-400 hover:text-white transition-colors" aria-label="Close Apps Script Guide Modal">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-10 h-10 rounded-xl bg-purple-600/30 text-purple-300 flex items-center justify-center border border-purple-500/40">
+            <i data-lucide="code" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="text-xl font-bold text-white">Google Apps Script & Google Sheets Backend</h3>
+            <p class="text-xs text-gray-400">โค้ดและขั้นตอนการติดตั้งฐานข้อมูลบน Google Cloud</p>
+          </div>
+        </div>
+
+        <div class="space-y-4 text-xs md:text-sm text-gray-300">
+          <div class="bg-purple-950/30 border border-purple-500/20 rounded-2xl p-4 space-y-2">
+            <h4 class="font-bold text-purple-300 flex items-center gap-2">
+              <i data-lucide="check-circle" class="w-4 h-4"></i>
+              ขั้นตอนที่ 1: เตรียม Google Sheets
+            </h4>
+            <ol class="list-decimal list-inside space-y-1 text-gray-300 pl-2">
+              <li>สร้าง Google Sheets ใหม่ ตั้งชื่อแผ่นงาน (Tab) ด้านล่างว่า <code class="bg-black/50 px-2 py-0.5 rounded text-cyan-300">Slides</code></li>
+              <li>แถวแรก (A1:G1) ใส่หัวตาราง 7 คอลัมน์: <code class="bg-black/50 px-2 py-0.5 rounded text-amber-300">id, title, student, content, media, skills, link</code></li>
+            </ol>
+          </div>
+
+          <div class="bg-blue-950/30 border border-blue-500/20 rounded-2xl p-4 space-y-2">
+            <h4 class="font-bold text-cyan-300 flex items-center gap-2">
+              <i data-lucide="check-circle" class="w-4 h-4"></i>
+              ขั้นตอนที่ 2: ติดตั้ง Code.gs ใน Apps Script
+            </h4>
+            <ol class="list-decimal list-inside space-y-1 text-gray-300 pl-2">
+              <li>ไปที่เมนู <strong>ส่วนขยาย (Extensions)</strong> &gt; <strong>Apps Script</strong></li>
+              <li>คัดลอกโค้ดด้านล่างนี้ไปวางแทนโค้ดเดิมทั้งหมดในไฟล์ Code.gs</li>
+              <li>กด <strong>ทำให้ใช้งานได้ (Deploy)</strong> &gt; <strong>การทำให้ใช้งานได้รายการใหม่ (New deployment)</strong></li>
+              <li>เลือกประเภท <strong>เว็บแอป (Web App)</strong> และตั้งสิทธิ์เป็น <strong>ทุกคน (Anyone)</strong></li>
+              <li>คัดลอก URL ที่ลงท้ายด้วย <code class="bg-black/50 px-2 py-0.5 rounded text-emerald-300">/exec</code> ไปใส่ในปุ่ม "ตั้งค่าฐานข้อมูล" บน Navbar</li>
+            </ol>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-semibold text-white">โค้ดไฟล์ code.gs:</span>
+              <button id="btn-copy-gas-code" class="glass-btn px-3 py-1.5 rounded-lg text-xs text-purple-300 hover:text-white flex items-center gap-1.5">
+                <i data-lucide="copy" class="w-4 h-4"></i>
+                <span>คัดลอกโค้ด Code.gs</span>
+              </button>
+            </div>
+            <pre class="bg-black/70 border border-white/10 rounded-2xl p-4 text-[12px] font-mono text-cyan-200 overflow-x-auto max-h-60 custom-scrollbar"><code id="gas-code-content">const SHEET_NAME = "Slides";
+
+function doGet(e) {
+  try {
+    const action = e &amp;&amp; e.parameter ? e.parameter.action : "";
+    if (action === "getSlides") {
+      const slides = getSlidesData();
+      return ContentService.createTextOutput(JSON.stringify({
+        status: "success",
+        slides: slides,
+        count: slides.length,
+        timestamp: new Date().toISOString()
+      })).setMimeType(ContentService.MimeType.JSON);
+    }
+    return ContentService.createTextOutput(JSON.stringify({
+      status: "online",
+      message: "Infinity Slide Pro API is running successfully."
+    })).setMimeType(ContentService.MimeType.JSON);
+  } catch (error) {
+    return ContentService.createTextOutput(JSON.stringify({
+      status: "error",
+      message: error.toString()
+    })).setMimeType(ContentService.MimeType.JSON);
+  }
+}
+
+function doPost(e) {
+  try {
+    const action = e &amp;&amp; e.parameter ? e.parameter.action : "";
+    let postData = {};
+    if (e &amp;&amp; e.postData &amp;&amp; e.postData.contents) {
+      try {
+        postData = JSON.parse(e.postData.contents);
+      } catch (parseErr) {
+        postData = e.parameter || {};
+      }
+    }
+
+    if (action === "saveSlide") {
+      const result = saveSlideData(postData);
+      return ContentService.createTextOutput(JSON.stringify({
+        status: "success",
+        message: "บันทึกข้อมูลเรียบร้อย",
+        id: result.id
+      })).setMimeType(ContentService.MimeType.JSON);
+    }
+
+    if (action === "deleteSlide") {
+      const slideId = postData.id || (e.parameter ? e.parameter.id : "");
+      deleteSlideData(slideId);
+      return ContentService.createTextOutput(JSON.stringify({
+        status: "success",
+        message: "ลบข้อมูลเรียบร้อย",
+        id: slideId
+      })).setMimeType(ContentService.MimeType.JSON);
+    }
+
+    return ContentService.createTextOutput(JSON.stringify({
+      status: "error",
+      message: "Unknown action"
+    })).setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService.createTextOutput(JSON.stringify({
+      status: "error",
+      message: err.toString()
+    })).setMimeType(ContentService.MimeType.JSON);
+  }
+}
+
+function getSlidesData() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sheet = ss.getSheetByName(SHEET_NAME);
+  if (!sheet) {
+    sheet = ss.insertSheet(SHEET_NAME);
+    sheet.appendRow(["id", "title", "student", "content", "media", "skills", "link"]);
+    return [];
+  }
+  const values = sheet.getDataRange().getValues();
+  if (!values || values.length &lt;= 1) return [];
+  const headers = values[0].map(h =&gt; String(h).trim().toLowerCase());
+  const slides = [];
+  for (let i = 1; i &lt; values.length; i++) {
+    const row = values[i];
+    if (!row[0] &amp;&amp; !row[1]) continue;
+    const slideObj = {};
+    headers.forEach((header, colIndex) =&gt; {
+      const val = row[colIndex];
+      slideObj[header] = val !== undefined &amp;&amp; val !== null ? String(val) : "";
+    });
+    if (!slideObj.id) slideObj.id = String(i);
+    slides.push(slideObj);
+  }
+  return slides;
+}
+
+function saveSlideData(slideObj) {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sheet = ss.getSheetByName(SHEET_NAME);
+  const headers = ["id", "title", "student", "content", "media", "skills", "link"];
+  if (!sheet) {
+    sheet = ss.insertSheet(SHEET_NAME);
+    sheet.appendRow(headers);
+  }
+  const slideId = String(slideObj.id || Date.now());
+  const rowData = [
+    slideId,
+    slideObj.title ? String(slideObj.title) : "",
+    slideObj.student ? String(slideObj.student) : "",
+    slideObj.content ? String(slideObj.content) : "",
+    slideObj.media ? String(slideObj.media) : "",
+    slideObj.skills ? String(slideObj.skills) : "",
+    slideObj.link ? String(slideObj.link) : ""
+  ];
+  const values = sheet.getDataRange().getValues();
+  let rowIndex = -1;
+  if (values &amp;&amp; values.length &gt; 1) {
+    for (let r = 1; r &lt; values.length; r++) {
+      if (String(values[r][0]) === slideId) {
+        rowIndex = r + 1;
+        break;
+      }
+    }
+  }
+  if (rowIndex &gt; -1) {
+    sheet.getRange(rowIndex, 1, 1, rowData.length).setValues([rowData]);
+  } else {
+    sheet.appendRow(rowData);
+  }
+  return { id: slideId, success: true };
+}
+
+function deleteSlideData(slideId) {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const sheet = ss.getSheetByName(SHEET_NAME);
+  if (!sheet) return;
+  const values = sheet.getDataRange().getValues();
+  if (!values || values.length &lt;= 1) return;
+  for (let r = values.length - 1; r &gt;= 1; r--) {
+    if (String(values[r][0]) === String(slideId)) {
+      sheet.deleteRow(r + 1);
+      break;
+    }
+  }
+}</code></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- โหลดระบบ JavaScript ทั้งหมด -->
+    <script src="app.js"></script>
+    <script>
+      // เรียกสร้างไอคอน Lucide ครั้งแรก
+      if (window.lucide && window.lucide.createIcons) {
+        window.lucide.createIcons();
+      }
+    </script>
+  </body>
+</html>
